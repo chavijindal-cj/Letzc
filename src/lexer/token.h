@@ -1,5 +1,6 @@
 #ifndef LETZC_TOKEN_H
 #define LETZC_TOKEN_H
+using namespace std;
 
 enum class TokenType {
     // Single-character tokens
@@ -45,14 +46,17 @@ enum class TokenType {
 };
 
 #include <string>
+using namespace std;
+
+string tokenTypeToString(TokenType type);
 
 class Token {
 public:
     TokenType type;
-    std::string lexeme;
+    string lexeme;
     int line;
 
-    Token(TokenType type, std::string lexeme, int line);
+    Token(TokenType type, string lexeme, int line);
 };
 
 #endif

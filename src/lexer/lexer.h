@@ -19,15 +19,23 @@ private:
  char advance();
  void addToken(TokenType type);
 
+ char peek();
+ char peekNext();
+ bool match(char expected);
  
+ void scanToken();
+ void scanString();
+ void scanNumber();
+ void scanIdentifier();
 
-
+ bool isDigit(char c);
+ bool isAlpha(char c);
+ bool isAlphaNumeric(char c);
 
 public:
     Lexer(string source);
 
     vector<Token> scanTokens();
-    void testBasicOperations();
 };
 
 #endif

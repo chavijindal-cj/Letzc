@@ -20,7 +20,7 @@ int main() {
     cout << "Token Line: " << myToken.line << endl;
 
     return 0;
-}*/
+}
 #include <iostream>
 #include "lexer/lexer.h"
 
@@ -30,4 +30,53 @@ int main() {
     lexer.testBasicOperations();
 
     return 0;
+}
+#include <iostream>
+#include "lexer/lexer.h"
+
+using namespace std;
+
+int main() {
+
+    string source = R"(
+        let age = 20;
+        print(age + 5);
+    )";
+
+    Lexer lexer(source);
+
+    vector<Token> tokens = lexer.scanTokens();
+
+    for (const Token& token : tokens) {
+
+        cout << "Lexeme: " << token.lexeme
+             << " | Line: " << token.line << endl;
+    }
+
+    return 0;
+}*/
+#include <bits/stdc++.h>
+#include "lexer/lexer.h"
+using namespace std;
+
+int main()
+{
+    string source = R"(
+        let age = 20;
+        print(age + 5);
+    )";
+
+    Lexer lexer(source);
+
+    vector<Token> tokens = lexer.scanTokens();
+   
+    cout << left << setw(20) << "TOKEN TYPE"<< setw(15) << "LEXEME"<< "LINE" << endl;
+
+          cout << "------------------------------------------------" << endl;
+
+    for (const Token& token : tokens)
+    {
+        cout << left << setw(20) << tokenTypeToString(token.type) << setw(15) << token.lexeme<< token.line << endl;
+    }
+     return 0;
 }
