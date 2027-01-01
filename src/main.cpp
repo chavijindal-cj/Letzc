@@ -16,8 +16,17 @@ int main()
     age = age + 5;
     print(age);
     )";*/
-    string source= R"(let age = 20;
-     marks = 90;)";
+    string source;
+    string line;
+
+    cout << "Enter your Letzc program (type END on a new line to finish):" << endl;
+
+    while (getline(cin, line)) {
+        if (line == "END")
+            break;
+
+        source += line + "\n";
+    }
 
     try {
         Lexer lexer(source);

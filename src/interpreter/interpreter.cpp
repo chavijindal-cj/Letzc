@@ -112,13 +112,27 @@ Value Interpreter::evaluate(const Expr& expr) {
         Value left = evaluate(*binary->left);
         Value right = evaluate(*binary->right);
 
-        if (binary->op.type == TokenType::PLUS ||
-            binary->op.type == TokenType::MINUS ||
+        // Addition numbers or strings
+        if (binary->op.type == TokenType::PLUS) {
+
+           if (holds_alternative<double>(left) &&holds_alternative<double>(right)) 
+           {
+               return get<double>(left) + get<double>(right);
+            }
+
+           if (holds_alternative<string>(left) && holds_alternative<string>(right)) 
+           {
+                return get<string>(left) + get<string>(right);
+            }
+            throw runtime_error( "Operands of '+' must both be numbers or both be strings." );
+        }
+
+        if (binary->op.type == TokenType::MINUS ||
             binary->op.type == TokenType::STAR ||
             binary->op.type == TokenType::SLASH) {
 
-            if (!holds_alternative<double>(left) ||
-                !holds_alternative<double>(right)) {
+            if (!holds_alternative<double>(left) ||!holds_alternative<double>(right)) 
+            {
                 throw runtime_error("Operands must be numbers.");
             }
 
@@ -127,8 +141,8 @@ Value Interpreter::evaluate(const Expr& expr) {
 
             switch (binary->op.type) {
 
-                case TokenType::PLUS:
-                    return a + b;
+                //case TokenType::PLUS:
+                  //  return a + b;
 
                 case TokenType::MINUS:
                     return a - b;
