@@ -72,9 +72,38 @@ vector<unique_ptr<Stmt>> Parser::parse() {
 }
 
 unique_ptr<Expr> Parser::expression() {
-    return equality();
+    return assignment();
 }
 
+// it resolves issue of assignment 
+unique_ptr<Expr> Parser::assignment() {
+
+    auto expr = equality();
+
+    if (match({TokenType::EQUAL})) {
+
+        Token equals = previous();
+
+        auto value = assignment();
+
+        if (auto variable = dynamic_cast<VariableExpr*>(expr.get())) {
+
+            Token name = variable->name;
+
+            return make_unique<AssignExpr>(
+                name,
+                move(value)
+            );
+        }
+
+        throw runtime_error(
+            "Invalid assignment target at line " +
+            to_string(equals.line)
+        );
+    }
+
+    return expr;
+}
 // Equality: == and !=
 unique_ptr<Expr> Parser::equality() {
     auto expr = comparison();

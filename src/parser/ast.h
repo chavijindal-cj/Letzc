@@ -34,6 +34,16 @@ public:
         : name(std::move(name)) {}
 };
 
+// to assign and change the assigned values
+
+class AssignExpr : public Expr {
+public:
+    Token name;
+    unique_ptr<Expr> value;
+
+    AssignExpr(Token name, unique_ptr<Expr> value): name(move(name)),value(move(value)) {}
+};
+
 // Represents expressions inside parentheses
 class GroupingExpr : public Expr {
 public:

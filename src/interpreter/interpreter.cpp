@@ -72,6 +72,16 @@ Value Interpreter::evaluate(const Expr& expr) {
         return environment.get(variable->name);
     }
 
+    // Assignment expression
+ if (const auto* assignment = dynamic_cast<const AssignExpr*>(&expr)) {
+
+    Value value = evaluate(*assignment->value);
+
+    environment.assign(assignment->name, value);
+
+    return value;
+}
+
     // Grouping expression
     if (const auto* grouping = dynamic_cast<const GroupingExpr*>(&expr)) {
         return evaluate(*grouping->expression);

@@ -23,6 +23,7 @@ private:
 
     // Expression parsing functions
     unique_ptr<Expr> expression();
+    unique_ptr<Expr> assignment();
     unique_ptr<Expr> equality();
     unique_ptr<Expr> comparison();
     unique_ptr<Expr> term();

@@ -9,11 +9,15 @@ using namespace std;
 
 int main()
 {
-    string source = R"(
-        let age = 20;
-        print(age + 5);
-        print(age * 2);
-    )";
+    /*string source = R"(
+    let age = 20;
+    age = 25;
+    print(age);
+    age = age + 5;
+    print(age);
+    )";*/
+    string source= R"(let age = 20;
+     marks = 90;)";
 
     try {
         Lexer lexer(source);
