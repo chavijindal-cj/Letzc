@@ -248,7 +248,23 @@ void Interpreter::execute(const Stmt& stmt) {
         return;
     }
 
-    throw runtime_error("Unknown statement type.");
+    if (auto ifStmt = dynamic_cast<const IfStmt*>(&stmt))
+    {
+       Value condition = evaluate(*ifStmt->condition);
+       if (isTruthy(condition))
+        execute(*ifStmt->thenBranch);
+       else if (ifStmt->elseBranch != nullptr)
+        execute(*ifStmt->elseBranch);
+     return;
+    }
+
+    if (auto blockStmt = dynamic_cast<const BlockStmt*>(&stmt))
+    {
+      for (const auto& statement : blockStmt->statements)
+        execute(*statement);
+     return;
+    }
+     throw runtime_error("Unknown statement type.");
 }
 
 

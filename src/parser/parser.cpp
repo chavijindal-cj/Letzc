@@ -256,10 +256,15 @@ unique_ptr<Stmt> Parser::varDeclaration() {
 
 // Determines which statement to parse
 unique_ptr<Stmt> Parser::statement() {
-    if (match({TokenType::PRINT})) {
+    if (match({TokenType::IF}))
+        return ifStatement();
+    
+    if (match({TokenType::PRINT})) 
         return printStatement();
-    }
 
+    if (match({TokenType::LEFT_BRACE}))
+        return blockStatement();
+        
     return expressionStatement();
 }
 
@@ -327,3 +332,36 @@ unique_ptr<Expr> Parser::logicalAnd() {
     return expr;
 }
 
+unique_ptr<Stmt> Parser::ifStatement()
+{
+    consume(TokenType::LEFT_PAREN, "Expected '(' after 'if'");
+
+    auto condition = expression();
+
+    consume(TokenType::RIGHT_PAREN, "Expected ')' after if condition");
+
+    auto thenBranch = statement();
+
+    unique_ptr<Stmt> elseBranch = nullptr;
+
+    if (match({TokenType::ELSE}))
+    {
+        elseBranch = statement();
+    }
+
+    return make_unique<IfStmt>(move(condition),move(thenBranch),move(elseBranch));
+}
+
+unique_ptr<Stmt> Parser::blockStatement()
+{
+    vector<unique_ptr<Stmt>> statements;
+
+    while (!check(TokenType::RIGHT_BRACE) && !isAtEnd())
+    {
+        statements.push_back(declaration());
+    }
+
+    consume(TokenType::RIGHT_BRACE, "Expected '}' after block");
+
+    return make_unique<BlockStmt>(move(statements));
+}

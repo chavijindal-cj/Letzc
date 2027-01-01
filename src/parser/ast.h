@@ -70,6 +70,29 @@ public:
     BinaryExpr(unique_ptr<Expr> left, Token op, unique_ptr<Expr> right): left(move(left)),op(move(op)),right(move(right)) {}
 };
 
+//A block represents multiple statements enclosed within curly braces { }
+ class IfStmt : public Stmt
+ {
+  public:
+    unique_ptr<Expr> condition;
+    unique_ptr<Stmt> thenBranch;
+    unique_ptr<Stmt> elseBranch;
+
+    IfStmt(unique_ptr<Expr> condition,
+           unique_ptr<Stmt> thenBranch,
+           unique_ptr<Stmt> elseBranch)
+        : condition(move(condition)),
+          thenBranch(move(thenBranch)),
+          elseBranch(move(elseBranch)) {}
+ };
+class BlockStmt : public Stmt
+{
+public:
+    vector<unique_ptr<Stmt>> statements;
+
+    explicit BlockStmt(vector<unique_ptr<Stmt>> statements)
+        : statements(move(statements)) {}
+};
 
 // Represents print statements: print(10);
 class PrintStmt : public Stmt {

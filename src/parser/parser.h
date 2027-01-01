@@ -32,10 +32,13 @@ private:
     unique_ptr<Expr> factor();
     unique_ptr<Expr> unary();
     unique_ptr<Expr> primary();
+    
     // Statement parsing
     unique_ptr<Stmt> statement();
     unique_ptr<Stmt> printStatement();
     unique_ptr<Stmt> expressionStatement();
+    unique_ptr<Stmt> ifStatement();
+    unique_ptr<Stmt> blockStatement();
 
     // Variable declaration parsing
     unique_ptr<Stmt> declaration();
