@@ -218,6 +218,28 @@ void Lexer::scanToken() {
             scanString();
             break;
 
+        case '&':
+         if (match('&')) 
+          {
+           addToken(TokenType::AND);
+           }
+         else 
+          {
+            throw runtime_error("Expected '&' after '&'");
+           }
+          break;
+
+        case '|':
+           if (match('|')) 
+           {
+             addToken(TokenType::OR);
+            }
+            else 
+            {
+              throw runtime_error("Expected '|' after '|'");
+            }
+        break;
+
         default:
 
             if (isDigit(c)) {

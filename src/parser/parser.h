@@ -22,6 +22,8 @@ private:
     Token consume(TokenType type, const std::string& message);
 
     // Expression parsing functions
+    unique_ptr<Expr> logicalOr();
+    unique_ptr<Expr> logicalAnd();
     unique_ptr<Expr> expression();
     unique_ptr<Expr> assignment();
     unique_ptr<Expr> equality();

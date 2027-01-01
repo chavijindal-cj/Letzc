@@ -78,7 +78,7 @@ unique_ptr<Expr> Parser::expression() {
 // it resolves issue of assignment 
 unique_ptr<Expr> Parser::assignment() {
 
-    auto expr = equality();
+    auto expr = logicalOr();
 
     if (match({TokenType::EQUAL})) {
 
@@ -289,12 +289,41 @@ unique_ptr<Stmt> Parser::printStatement() {
 unique_ptr<Stmt> Parser::expressionStatement() {
     auto expr = expression();
 
-    consume(
-        TokenType::SEMICOLON,
-        "Expected ';' after expression"
-    );
+    consume(TokenType::SEMICOLON,"Expected ';' after expression");
 
     return make_unique<ExpressionStmt>(move(expr));
 }
 
+// to add the and and or logical operators as work for binary cases 
+
+unique_ptr<Expr> Parser::logicalOr() {
+
+    auto expr = logicalAnd();
+
+    while (match({TokenType::OR})) {
+
+        Token op = previous();
+        auto right = logicalAnd();
+
+        expr = make_unique<BinaryExpr>(move(expr),op,move(right));
+    }
+
+    return expr;
+}
+
+
+unique_ptr<Expr> Parser::logicalAnd() {
+
+    auto expr = equality();
+
+    while (match({TokenType::AND})) {
+
+        Token op = previous();
+        auto right = equality();
+
+        expr = make_unique<BinaryExpr>(move(expr),op,move(right));
+    }
+
+    return expr;
+}
 

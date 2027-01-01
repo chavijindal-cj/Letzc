@@ -109,7 +109,35 @@ Value Interpreter::evaluate(const Expr& expr) {
     // Binary expression
     if (const auto* binary = dynamic_cast<const BinaryExpr*>(&expr)) {
 
-        Value left = evaluate(*binary->left);
+       Value left = evaluate(*binary->left);
+
+       // Handle logical operators first
+       if (binary->op.type == TokenType::AND ||binary->op.type == TokenType::OR)
+       {
+          if (!holds_alternative<bool>(left))
+          throw runtime_error("Logical operands must be booleans.");
+
+          bool leftBool = get<bool>(left);
+
+          // Short-circuit evaluation
+          if (binary->op.type == TokenType::AND && !leftBool)
+          return false;
+
+          if (binary->op.type == TokenType::OR && leftBool)
+          return true;
+
+          Value right = evaluate(*binary->right);
+
+          if (!holds_alternative<bool>(right))
+            throw runtime_error("Logical operands must be booleans.");
+
+          bool rightBool = get<bool>(right);
+
+          if (binary->op.type == TokenType::AND)
+           return leftBool && rightBool;
+
+         return leftBool || rightBool;
+        }
         Value right = evaluate(*binary->right);
 
         // Addition numbers or strings
@@ -161,6 +189,13 @@ Value Interpreter::evaluate(const Expr& expr) {
             }
         }
 
+      if (binary->op.type == TokenType::GREATER || binary->op.type == TokenType::GREATER_EQUAL ||binary->op.type == TokenType::LESS ||binary->op.type == TokenType::LESS_EQUAL)
+      {
+        if (!holds_alternative<double>(left) || !holds_alternative<double>(right))
+         {
+          throw runtime_error("Comparison operands must be numbers.");
+          }
+      }
         if (binary->op.type == TokenType::GREATER)
             return get<double>(left) > get<double>(right);
 
